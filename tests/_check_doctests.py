@@ -61,9 +61,10 @@ def doctest_stats(filename):
 
     return n_items_doctested, n_doctests, n_doctests_passed, per_item
 
-def check_doctests(test, test_not_returning=True, only=None):
+def check_doctests(test, test_not_returning=True, only=None, min_per_function=2):
     """Checks doctests. If `only` is a collection of function names, only
-    those functions count towards the number of functions and doctests."""
+    those functions count towards the number of functions and doctests.
+    `min_per_function` sets how many doctests each function needs on average."""
     # retrieve functions from source
     with open(test.fileName, 'r') as source_file:
         source = source_file.read()
@@ -89,7 +90,7 @@ def check_doctests(test, test_not_returning=True, only=None):
     #     return True
 
     # test ratio
-    if n_items_doctested > 0 and n_doctests // n_items_doctested < 2:
+    if n_items_doctested > 0 and n_doctests // n_items_doctested < min_per_function:
         return False, f"{pl(n_doctests, 'voorbeeld')} bij {pl(n_items_doctested, 'functie')} is niet genoeg"
 
     if n_doctests_passed < n_doctests:

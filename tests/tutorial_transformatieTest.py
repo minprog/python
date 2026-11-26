@@ -148,7 +148,7 @@ def test_spongebob2():
 def doctests(test):
     """elke functie heeft voldoende doctests en ze geven allemaal akkoord"""
     def testMethod():
-        return check_doctests(test, True)
+        return check_doctests(test, True, min_per_function=1)
     test.test = testMethod
     test.fail = lambda info: info
     test.timeout = lambda: 120

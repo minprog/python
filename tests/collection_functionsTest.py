@@ -18,8 +18,8 @@ def has_functions():
     assert function_defined_in_module("emmeren")
 
 @passed(has_functions)
-def test_find_dups():
-    """functie `find_dups` werkt correct"""
+def test_list_duplicates():
+    """functie `list_duplicates` werkt correct"""
     assert get_function("list_duplicates")([3, 5, 6, 2, 2, 3, 3, 1]) == {2, 3}
     assert get_function("list_duplicates")([1]) == set()
     assert get_function("list_duplicates")([]) == set()
@@ -27,7 +27,7 @@ def test_find_dups():
 @passed(has_functions)
 def test_mating_pairs():
     """functie `mating_pairs` werkt correct"""
-    result = getFunction("mating_pairs")({1, 2, 3}, {4, 5, 6})
+    result = get_function("mating_pairs")({1, 2, 3}, {4, 5, 6})
     assert sorted(list(map(lambda x: x[0], result))) == [1, 2, 3]
     assert sorted(list(map(lambda x: x[1], result))) == [4, 5, 6]
 
@@ -49,7 +49,7 @@ def test_tel_dubbele():
     assert get_function("tel_dubbele")({}) == 0
 
 @passed(has_functions)
-def test_is_balanced():
+def test_is_normal():
     """functie `is_normal` werkt correct"""
     assert get_function("is_normal")({'R': 0.2, 'G': 0.4, 'B': 0.4}) == True
     assert get_function("is_normal")({'R': 0.0}) == False
