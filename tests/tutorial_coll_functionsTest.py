@@ -21,10 +21,10 @@ def test_list_duplicates():
 def test_mating_pairs():
     """functie `mating_pairs` werkt correct"""
     f = defined("mating_pairs")
-    result = f({1, 2, 3}, {4, 5, 6})
-    assert len(result) == 3
-    assert sorted(pair[0] for pair in result) == [1, 2, 3]
-    assert sorted(pair[1] for pair in result) == [4, 5, 6]
+    pairs = list(f({1, 2, 3}, {4, 5, 6}))
+    assert len(pairs) == 3, f"verwachtte 3 paren maar kreeg {pairs!r}"
+    assert sorted(pair[0] for pair in pairs) == [1, 2, 3]
+    assert sorted(pair[1] for pair in pairs) == [4, 5, 6]
 
 @test()
 def test_count_values():
